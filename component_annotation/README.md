@@ -1,23 +1,5 @@
 \# Component Annotation
 
-
-
-This example demonstrates SAM 3 foreground segmentation and template-based position labeling for Pushpins.
-
-
-
-\## Requirements
-
-
-
-Install SAM 3 and its dependencies following the official instructions. NumPy, Pillow, and OpenCV are also required.
-
-
-
-Set `CHECKPOINT\_PATH` in `generate\_sam\_masks.py` to the location of `sam3.pt`. Model weights are not included.
-
-
-
 \## Execution
 
 
