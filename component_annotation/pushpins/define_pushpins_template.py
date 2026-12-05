@@ -5,9 +5,6 @@ import cv2
 import numpy as np
 from PIL import Image
 
-
-# ==================== Configuration ====================
-
 SCRIPT_DIR = Path(__file__).resolve().parent
 REFERENCE_PATH = SCRIPT_DIR / "000.png"
 
@@ -44,9 +41,6 @@ PALETTE = [
     153, 51, 102,   # 15
 ]
 PALETTE += [0] * (768 - len(PALETTE))
-
-
-# ==================== Template Utilities ====================
 
 def make_regions(points):
     """Construct 15 quadrilateral regions from a 4-by-6 grid."""
@@ -221,9 +215,6 @@ def save_template(image_bgr, points):
         "The region-label image describes the container grid, "
         "not the pin segmentation."
     )
-
-
-# ==================== Interactive Definition ====================
 
 def main():
     if not REFERENCE_PATH.is_file():
