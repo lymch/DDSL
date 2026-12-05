@@ -6,8 +6,6 @@ import numpy as np
 from PIL import Image
 
 
-# ==================== Configuration ====================
-
 SCRIPT_DIR = Path(__file__).resolve().parent
 
 TEMPLATE_PATH = SCRIPT_DIR / "pushpins_template.json"
@@ -16,19 +14,15 @@ LABEL_DIR = SCRIPT_DIR / "outputs" / "position_masks"
 
 IMAGE_NAMES = [f"{i:03d}.png" for i in range(5)]
 
-# Set to True to replace existing position masks.
 OVERWRITE = False
 
-# Registration is performed at reduced resolution.
 REGISTRATION_MAX_SIZE = 1000
 
-# Checks for images with small camera or container movements.
 MIN_ECC_SCORE = 0.50
 MAX_CORNER_DISPLACEMENT_RATIO = 0.12
 MIN_SCALE = 0.85
 MAX_SCALE = 1.15
 
-# Minimum fraction of a component overlapping its assigned region.
 MIN_REGION_OVERLAP = 0.60
 
 # Class 0: background. Classes 1-15: grid positions.
@@ -52,8 +46,6 @@ PALETTE = [
 ]
 PALETTE += [0] * (768 - len(PALETTE))
 
-
-# ==================== File Utilities ====================
 
 def load_rgb(path):
     with Image.open(path) as image:
@@ -132,8 +124,6 @@ def load_template():
 
     return template
 
-
-# ==================== Registration ====================
 
 def make_registration_image(rgb, foreground, size):
     """Extract container edges while suppressing pin-related edges."""
@@ -222,7 +212,6 @@ def estimate_alignment(
         1e-6,
     )
 
-    # ECC maps template coordinates to input-image coordinates.
     score, warp = cv2.findTransformECC(
         reference_edges,
         target_edges,
@@ -244,7 +233,6 @@ def estimate_alignment(
             f"(minimum {MIN_ECC_SCORE:.2f})."
         )
 
-    # Convert the transformation to original-image coordinates.
     scaling = np.diag([
         reg_width / width,
         reg_height / height,
@@ -317,8 +305,6 @@ def transform_regions(template, transform):
     return aligned_regions
 
 
-# ==================== Position Label Assignment ====================
-
 def assign_position_labels(foreground, regions):
     """Assign each foreground component to its largest-overlap region."""
     height, width = foreground.shape
@@ -390,8 +376,6 @@ def assign_position_labels(foreground, regions):
     return labels, count - 1, class_counts
 
 
-# ==================== Main ====================
-
 def main():
     if not TEMPLATE_PATH.is_file():
         raise FileNotFoundError(
@@ -406,7 +390,6 @@ def main():
             "This example expects 000.png as the reference."
         )
 
-    # Verify all required input files before processing.
     for name in IMAGE_NAMES:
         for path in (
             SCRIPT_DIR / name,
