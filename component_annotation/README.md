@@ -1,72 +1,41 @@
-\# Component Annotation
+# Component Annotation
 
-\## Execution
+## Setup
 
+Install SAM 3 and its dependencies, together with NumPy, Pillow, and OpenCV. Set `CHECKPOINT_PATH` in `generate_sam_masks.py` to the SAM 3 checkpoint location.
 
+## Execution
 
-Place `000.png`–`004.png` alongside the scripts. Run the following commands from the `pushpins` directory.
+Run the following commands from the `pushpins` directory containing `000.png`–`004.png`.
 
-
-
-\### 1. Generate Foreground Masks
-
-
+### 1. Generate Foreground Masks
 
 ```bash
-
-python generate\_sam\_masks.py
-
+python generate_sam_masks.py
 ```
 
+Saves binary masks to `outputs/masks/`, with background labeled `0` and pushpins labeled `1`.
 
-
-Generates binary masks in `outputs/masks/`, with background labeled `0` and pushpins labeled `1`.
-
-
-
-\### 2. Define the Reference Template
-
-
+### 2. Define the Reference Template
 
 ```bash
-
-python define\_pushpins\_template.py
-
+python define_pushpins_template.py
 ```
 
-
-
-Mark the 24 grid intersections on `000.png` from left to right and top to bottom, then press `S` to save `pushpins\_template.json`.
-
-
+Mark the 24 grid intersections on `000.png` from left to right and top to bottom, then press `S` to save `pushpins_template.json`.
 
 Skip this step when using the provided template.
 
-
-
-\### 3. Assign Position Classes
-
-
+### 3. Assign Position Classes
 
 ```bash
-
-python generate\_position\_sam\_masks.py
-
+python generate_position_sam_masks.py
 ```
 
-
-
-Automatically aligns the reference template and saves masks to `outputs/position\_masks/`. Background is labeled `0`, and the 15 grid positions are labeled `1–15` in row-major order.
-
-
+Aligns the reference template and saves masks to `outputs/position_masks/`. Background is labeled `0`, and grid positions are labeled `1–15` in row-major order.
 
 Set `OVERWRITE = True` in this script to replace existing position masks.
 
-
-
-\## Outputs
-
-
+## Outputs
 
 Masks are saved as indexed PNG images with the original filenames. Pixel values represent class IDs, and colors are provided for visualization.
-
